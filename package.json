@@ -60,6 +60,12 @@
         "title": "Run Single Prompt",
         "icon": "$(debug-start)",
         "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.openDashboard",
+        "title": "Open Results Dashboard",
+        "icon": "$(graph)",
+        "category": "Eq Bench Live"
       }
     ],
     "menus": {
