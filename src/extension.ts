@@ -5,11 +5,13 @@ import { openDashboard } from './dashboard/dashboardProvider';
 import { runComparison, ComparisonConfig } from './pairwise/comparisonRunner';
 import { showComparisonView } from './pairwise/comparisonView';
 import { loadPrompts } from './data/prompts';
+import { registerMetricsCommands } from './metrics/metricsView';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
   registerAiPanel(context);
   registerBenchmarkCommands(context);
+  registerMetricsCommands(context);
 
   // Dashboard command
   context.subscriptions.push(

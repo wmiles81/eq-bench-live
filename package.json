@@ -72,6 +72,17 @@
         "title": "Compare Two Models",
         "icon": "$(split-horizontal)",
         "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.analyzeText",
+        "title": "Analyze Text Metrics",
+        "icon": "$(pulse)",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.analyzeSelection",
+        "title": "Analyze Selection Metrics",
+        "category": "Eq Bench Live"
       }
     ],
     "menus": {
