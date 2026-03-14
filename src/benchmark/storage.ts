@@ -95,6 +95,19 @@ export async function listRuns(): Promise<string[]> {
 }
 
 /**
+ * Load all saved runs.
+ */
+export async function loadAllRuns(): Promise<StoredRun[]> {
+  const ids = await listRuns();
+  const runs: StoredRun[] = [];
+  for (const id of ids) {
+    const run = await loadRun(id);
+    if (run) { runs.push(run); }
+  }
+  return runs;
+}
+
+/**
  * Generate a unique run ID based on model name and timestamp.
  */
 export function generateRunId(model: string): string {

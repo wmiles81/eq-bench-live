@@ -7,6 +7,7 @@
  */
 
 import { SLOP_UNIGRAMS, SLOP_BIGRAMS, SLOP_TRIGRAMS } from '../data/slopData';
+import { SLOP_WEIGHTS } from '../data/slopWeights';
 
 /** Our original curated multi-word phrases for backward compatibility. */
 const CURATED_PHRASES: string[] = [
@@ -58,6 +59,14 @@ export const SLOP_PHRASES: string[] = (() => {
 export const SLOP_WORDS: Set<string> = new Set(
   SLOP_UNIGRAMS.map(w => w.toLowerCase())
 );
+
+/**
+ * Get the probability weight for a slop word.
+ * Higher = more indicative of AI writing. Falls back to 0.5 if not in weights map.
+ */
+function getSlopWeight(word: string): number {
+  return SLOP_WEIGHTS.get(word.toLowerCase()) ?? 0.5;
+}
 
 export interface SlopHit {
   phrase: string;
@@ -118,15 +127,17 @@ export function detectSlop(
   const totalHits = hits.reduce((sum, h) => sum + h.count, 0);
   const slopIndex = totalWords > 0 ? (totalHits / totalWords) * 1000 : 0;
 
-  // --- Single-word slop detection ---
+  // --- Single-word slop detection (probability-weighted) ---
+  let slopWordScore = 0;
   let slopWordHits = 0;
   const lowerWords = words.map(w => w.toLowerCase().replace(/[^a-z']/g, ''));
   for (const w of lowerWords) {
     if (w.length > 2 && SLOP_WORDS.has(w)) {
+      slopWordScore += getSlopWeight(w);
       slopWordHits++;
     }
   }
-  const slopWordIndex = totalWords > 0 ? (slopWordHits / totalWords) * 1000 : 0;
+  const slopWordIndex = totalWords > 0 ? (slopWordScore / totalWords) * 1000 : 0;
 
   const combinedIndex = round(slopIndex + slopWordIndex, 2);
 

@@ -105,6 +105,18 @@
         "title": "Show ELO Ladder",
         "icon": "$(trophy)",
         "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.runEloPipeline",
+        "title": "Run Full ELO Pipeline",
+        "icon": "$(rocket)",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.exportResults",
+        "title": "Export Results",
+        "icon": "$(export)",
+        "category": "Eq Bench Live"
       }
     ],
     "menus": {

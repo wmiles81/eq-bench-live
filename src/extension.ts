@@ -10,6 +10,8 @@ import { registerCoachCommands } from './coach/coachPanel';
 import { AssistantPanelProvider } from './assistant/assistantPanel';
 import { showLadderView } from './elo/ladderView';
 import { recordMatch } from './elo/ladder';
+import { runEloPipeline } from './elo/eloRunner';
+import { registerExportCommands } from './benchmark/exportResults';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
@@ -17,6 +19,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerBenchmarkCommands(context);
   registerMetricsCommands(context);
   registerCoachCommands(context);
+  registerExportCommands(context);
 
   // AI Assistant panel
   const assistantProvider = new AssistantPanelProvider(
@@ -91,6 +94,30 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand('eq-bench-live.showLadder', () => {
       showLadderView();
+    })
+  );
+
+  // Run Full ELO Pipeline
+  context.subscriptions.push(
+    vscode.commands.registerCommand('eq-bench-live.runEloPipeline', async () => {
+      const apiKey = await context.secrets.get('eq-bench-live.apiKey');
+      if (!apiKey) {
+        vscode.window.showErrorMessage('No API key set. Use "Eq Bench Live: Set API Key" first.');
+        return;
+      }
+      const cfg = vscode.workspace.getConfiguration('eq-bench-live');
+      const selectedModel = context.globalState.get<string>('eq-bench-live.selectedModel');
+      if (!selectedModel) {
+        vscode.window.showErrorMessage('No model selected. Select a model in the AI Models panel first.');
+        return;
+      }
+
+      await runEloPipeline({
+        apiKey,
+        apiUrl: cfg.get<string>('apiUrl'),
+        testModel: selectedModel,
+        judgeModel: cfg.get<string>('judgeModel') || 'anthropic/claude-sonnet-4',
+      });
     })
   );
 }

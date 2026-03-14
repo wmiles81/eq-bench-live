@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { detectSlop } from './slopDetector_v2';
-import { analyzeComplexity } from './complexity';
+import { analyzeComplexity } from './complexity_v2';
 import { analyzeRepetition } from './repetition';
 
 /**
