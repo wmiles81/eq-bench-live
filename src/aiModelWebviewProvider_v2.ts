@@ -379,6 +379,9 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
       <div class="action-item" onclick="runCmd('eq-bench-live.compareModels')">
         <span class="action-icon">⚔</span> Compare Two Models
       </div>
+      <div class="action-item" onclick="runCmd('eq-bench-live.runEloPipeline')">
+        <span class="action-icon">🚀</span> Run Full ELO Pipeline
+      </div>
 
       <div class="actions-group-label">Analysis</div>
       <div class="action-item" onclick="runCmd('eq-bench-live.analyzeText')">
@@ -400,6 +403,14 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
       </div>
       <div class="action-item" onclick="runCmd('eq-bench-live.showDraftHistory')">
         <span class="action-icon">📜</span> Draft History
+      </div>
+      <div class="action-item" onclick="runCmd('eq-bench-live.exportResults')">
+        <span class="action-icon">📤</span> Export Results
+      </div>
+
+      <div class="actions-group-label">Data</div>
+      <div class="action-item" onclick="runCmd('eq-bench-live.importLeaderboard')">
+        <span class="action-icon">📥</span> Import Leaderboard Data
       </div>
     </div>
   </div>
