@@ -2,6 +2,9 @@ import * as vscode from 'vscode';
 import { registerAiPanel } from './aiPanel';
 import { registerBenchmarkCommands } from './benchmark/commands';
 import { openDashboard } from './dashboard/dashboardProvider';
+import { runComparison, ComparisonConfig } from './pairwise/comparisonRunner';
+import { showComparisonView } from './pairwise/comparisonView';
+import { loadPrompts } from './data/prompts';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
@@ -12,6 +15,47 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand('eq-bench-live.openDashboard', () => {
       openDashboard(context);
+    })
+  );
+
+  // Compare Models command
+  context.subscriptions.push(
+    vscode.commands.registerCommand('eq-bench-live.compareModels', async () => {
+      const apiKey = await context.secrets.get('eq-bench-live.apiKey');
+      if (!apiKey) {
+        vscode.window.showErrorMessage('No API key set. Use "Eq Bench Live: Set API Key" first.');
+        return;
+      }
+
+      const modelA = await vscode.window.showInputBox({ prompt: 'Model A (e.g. openai/gpt-4.1)' });
+      if (!modelA) { return; }
+      const modelB = await vscode.window.showInputBox({ prompt: 'Model B (e.g. google/gemini-2.5-flash)' });
+      if (!modelB) { return; }
+
+      // Pick a prompt
+      const prompts = loadPrompts();
+      const items = Object.entries(prompts).map(([id, p]) => ({
+        label: p.title, description: `#${id} — ${p.category}`, id
+      }));
+      const selected = await vscode.window.showQuickPick(items, { placeHolder: 'Select a prompt' });
+      if (!selected) { return; }
+
+      const cfg = vscode.workspace.getConfiguration('eq-bench-live');
+      const config: ComparisonConfig = {
+        apiKey,
+        apiUrl: cfg.get<string>('apiUrl'),
+        modelA, modelB,
+        judgeModel: cfg.get<string>('judgeModel') || 'anthropic/claude-sonnet-4',
+        prompt: prompts[selected.id].writing_prompt,
+      };
+
+      await vscode.window.withProgress(
+        { location: vscode.ProgressLocation.Notification, title: 'Running pairwise comparison…', cancellable: false },
+        async () => {
+          const result = await runComparison(config);
+          showComparisonView(result);
+        }
+      );
     })
   );
 }

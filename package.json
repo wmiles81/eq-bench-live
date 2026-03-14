@@ -66,6 +66,12 @@
         "title": "Open Results Dashboard",
         "icon": "$(graph)",
         "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.compareModels",
+        "title": "Compare Two Models",
+        "icon": "$(split-horizontal)",
+        "category": "Eq Bench Live"
       }
     ],
     "menus": {
