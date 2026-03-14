@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { registerAiPanel } from './aiPanel_v2';
-import { registerBenchmarkCommands } from './benchmark/commands';
+import { registerBenchmarkCommands } from './benchmark/commands_v2';
 import { openDashboard } from './dashboard/dashboardProvider';
 import { runComparison, ComparisonConfig } from './pairwise/comparisonRunner';
 import { showComparisonView } from './pairwise/comparisonView';

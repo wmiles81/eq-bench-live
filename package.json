@@ -138,6 +138,13 @@
           "type": "string",
           "default": "https://openrouter.ai/api/v1/chat/completions",
           "description": "API endpoint URL (OpenAI-compatible)."
+        },
+        "eq-bench-live.concurrency": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 16,
+          "description": "Number of parallel requests during benchmarks (higher = faster, but may hit rate limits)."
         }
       }
     }
