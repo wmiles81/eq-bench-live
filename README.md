@@ -10,7 +10,7 @@ A VS Code extension that brings the full [EQ-Bench Creative Writing Benchmark](h
 
 ### From Source
 
-**Prerequisites:** Node.js ≥ 18, npm, VS Code ≥ 1.110.0
+**Prerequisites:** Node.js ≥ 18, npm, VS Code ≥ 1.107.0
 
 ```bash
 # Clone the repository
@@ -57,10 +57,12 @@ The extension uses [OpenRouter](https://openrouter.ai/) for AI model access.
 ### 2. Select a Model
 
 1. Click the **Eq Bench Live** icon in the Activity Bar (left sidebar — book + magnifying glass)
-2. The **AI Models** panel lists all available OpenRouter models
-3. Models with **tool support** are shown in green
-4. **Pricing** is displayed per million tokens on the right
-5. Click a model to select it as the test model
+2. Expand the **AI Models** panel
+3. The **Model** section lists all available OpenRouter models
+4. Models with **tool support** are shown in green
+5. **Pricing** is displayed per million tokens on the right
+6. Click a model to select it — the list collapses to show your selection
+7. Click the **Model** header again to change your selection
 
 ### 3. Configure Settings
 
@@ -71,12 +73,16 @@ Open VS Code Settings (`Ctrl+,`) and search for "Eq Bench Live":
 | `eq-bench-live.iterations` | `3` | Iterations per prompt (more = higher statistical confidence) |
 | `eq-bench-live.judgeModel` | `anthropic/claude-sonnet-4` | Model used to judge/score outputs |
 | `eq-bench-live.apiUrl` | `https://openrouter.ai/api/v1/chat/completions` | API endpoint (any OpenAI-compatible URL) |
+| `eq-bench-live.concurrency` | `4` | Parallel requests during benchmarks (1–16). Higher = faster but may hit rate limits |
 
 ---
 
 ## Features & Usage
 
-All commands are available via the Command Palette (`Ctrl+Shift+P`) under the **Eq Bench Live** category.
+All commands are available in two ways:
+
+- **⚡ Quick Actions** — expand the **AI Models** panel in the sidebar for a grouped command menu
+- **Command Palette** — `Ctrl+Shift+P` / `Cmd+Shift+P`, type "Eq Bench Live"
 
 ### 🎯 Benchmark a Model
 
@@ -84,9 +90,11 @@ All commands are available via the Command Palette (`Ctrl+Shift+P`) under the **
 
 Runs all 32 creative writing prompts against the selected model, judges each output on 22 criteria, and computes a final 0–100 score with 95% confidence interval.
 
-- Progress is shown in a notification with per-task status
+- **Parallel execution** — runs multiple prompts concurrently (default: 4x) for ~3–4x faster benchmarks
+- Progress shows real-time status with ⚡ indicator: `⚡4x parallel — generating "Title"…`
 - Cancellable at any time
 - Results are saved to `.eq-bench/runs/` in your workspace
+- Adjust speed via `eq-bench-live.concurrency` setting (1–16)
 
 **Command:** `Eq Bench Live: Run Single Prompt`
 
