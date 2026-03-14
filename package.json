@@ -117,6 +117,12 @@
         "title": "Export Results",
         "icon": "$(export)",
         "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.importLeaderboard",
+        "title": "Import Leaderboard Data",
+        "icon": "$(cloud-download)",
+        "category": "Eq Bench Live"
       }
     ],
     "menus": {

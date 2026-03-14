@@ -12,6 +12,7 @@ import { showLadderView } from './elo/ladderView';
 import { recordMatch } from './elo/ladder';
 import { runEloPipeline } from './elo/eloRunner';
 import { registerExportCommands } from './benchmark/exportResults';
+import { registerImportCommand } from './benchmark/importLeaderboard';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
@@ -20,6 +21,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerMetricsCommands(context);
   registerCoachCommands(context);
   registerExportCommands(context);
+  registerImportCommand(context);
 
   // AI Assistant panel
   const assistantProvider = new AssistantPanelProvider(
