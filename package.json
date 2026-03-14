@@ -2,7 +2,7 @@
   "name": "eq-bench-live",
   "displayName": "Eq Bench Live",
   "description": "Fiction manuscript analysis powered by EQ-Bench creative writing evaluation.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "eq-bench",
   "engines": {
     "vscode": "^1.107.0"
