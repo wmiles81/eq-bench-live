@@ -120,6 +120,17 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
            <span>Set API Key</span>
          </div>`;
 
+    // Selected model display name
+    const selectedModel = this._models.find(m => m.id === this._selectedModelId);
+    const selectedName = selectedModel
+      ? this._escapeHtml(selectedModel.name || selectedModel.id)
+      : this._selectedModelId
+        ? this._escapeHtml(this._selectedModelId.split('/').pop() || this._selectedModelId)
+        : 'None selected';
+
+    // Start expanded if no model selected, collapsed if one is
+    const modelsStartOpen = !this._selectedModelId;
+
     // Model list
     let listHtml: string;
     if (this._isLoading) {
@@ -149,7 +160,7 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
 
         return `<div class="model-row ${selectedClass}"
                      title="${tooltip}"
-                     onclick="postMsg('selectModel', '${this._escapeHtml(m.id)}')">
+                     onclick="selectModel('${this._escapeHtml(m.id)}')">
                   <span class="model-name" style="color: ${nameColor}">
                     ${prefix}${this._escapeHtml(m.name || m.id)}
                   </span>
@@ -259,14 +270,59 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
     }
     .status.error { color: var(--vscode-errorForeground); }
 
-    /* Model section header */
-    .section-header {
-      padding: 4px 12px;
+    /* Model section (collapsible) */
+    .models-section {
+      border-bottom: 1px solid var(--vscode-panel-border);
+    }
+    .models-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .models-header:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .models-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .models-label {
       font-size: 0.85em;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--vscode-descriptionForeground);
+      flex-shrink: 0;
+    }
+    .models-selected {
+      font-size: 0.9em;
+      color: #4ec9b0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .models-chevron {
+      font-size: 10px;
+      color: var(--vscode-descriptionForeground);
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+    .models-chevron.open {
+      transform: rotate(90deg);
+    }
+    .model-list {
+      display: none;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .model-list.open {
+      display: block;
     }
 
     /* Model List */
@@ -348,9 +404,17 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
     </div>
   </div>
 
-  <div class="section-header">Models</div>
-  <div class="model-list">
-    ${listHtml}
+  <div class="models-section">
+    <div class="models-header" onclick="toggleModels()">
+      <div class="models-header-left">
+        <span class="models-label">Model:</span>
+        <span class="models-selected">${selectedName}</span>
+      </div>
+      <span class="models-chevron ${modelsStartOpen ? 'open' : ''}" id="modelsChevron">▶</span>
+    </div>
+    <div class="model-list ${modelsStartOpen ? 'open' : ''}" id="modelList">
+      ${listHtml}
+    </div>
   </div>
   <script>
     const vscode = acquireVsCodeApi();
@@ -360,9 +424,18 @@ export class AiModelWebviewProvider implements vscode.WebviewViewProvider {
     function runCmd(commandId) {
       vscode.postMessage({ type: 'runCommand', commandId });
     }
+    function selectModel(modelId) {
+      vscode.postMessage({ type: 'selectModel', modelId });
+    }
     function toggleActions() {
       const list = document.getElementById('actionsList');
       const chevron = document.getElementById('chevron');
+      const isOpen = list.classList.toggle('open');
+      chevron.classList.toggle('open', isOpen);
+    }
+    function toggleModels() {
+      const list = document.getElementById('modelList');
+      const chevron = document.getElementById('modelsChevron');
       const isOpen = list.classList.toggle('open');
       chevron.classList.toggle('open', isOpen);
     }
