@@ -1,5 +1,9 @@
 # Eq Bench Live
 
+> **Based on the [EQ-Bench Creative Writing Benchmark v3](https://github.com/EQ-bench/creative-writing-bench) by [Samuel J Paech](https://eqbench.com/).**
+> Evaluation methodology, scoring rubric, writing prompts, and slop detection data are derived from the original benchmark.
+> If you use this tool in published work, please cite the original — see [Citation](#citation) below.
+
 **Fiction manuscript analysis powered by EQ-Bench creative writing evaluation.**
 
 A VS Code extension that brings the full [EQ-Bench Creative Writing Benchmark](https://github.com/EQ-bench/creative-writing-bench) into your editor — benchmark AI models, analyze your own writing, and compare models head-to-head, all without leaving VS Code.
@@ -147,7 +151,7 @@ Instant, offline analysis with no API calls:
 
 | Metric | Description |
 |--------|-------------|
-| **Slop Index** | AI-cliché phrases per 1,000 words (50+ detected phrases) |
+| **Slop Index** | Combined AI-cliché detection per 1,000 words. Uses the full EQ-Bench dataset: 1,000 single-word indicators + 200 bigrams + 200 trigrams + 50 curated multi-word phrases |
 | **Complexity Index** | Combined readability score (0–100) |
 | **Grade Level** | Flesch-Kincaid grade level |
 | **Reading Ease** | Flesch reading ease (0–100, higher = easier) |
@@ -229,6 +233,58 @@ Pure TypeScript, zero runtime dependencies beyond Node.js and the VS Code API.
 | `Analyze Writing (Coach)` | AI rubric analysis with history |
 | `Show Draft History` | Score trend for current file |
 | `Show ELO Ladder` | TrueSkill model rankings |
+
+---
+
+## Methodology & Bias
+
+### Scoring System
+
+The extension uses two complementary scoring approaches:
+
+- **Rubric Score** — Each generated piece is judged in isolation against a 22-criteria rubric. Provides detailed per-criterion insight but can saturate at high performance levels.
+- **ELO Score** — A relative rating from pairwise comparisons using TrueSkill. More discriminative at the top, but depends on which models have been compared.
+
+These measure different aspects and may not always align.
+
+### Bias Mitigation
+
+The benchmark includes strategies to reduce known LLM judge biases:
+
+| Bias | Mitigation |
+|------|------------|
+| **Position bias** | Pairwise comparisons run in both A/B and B/A orderings, results averaged |
+| **Length bias** | Outputs truncated to 4,000 characters for judging |
+| **Verbosity/Poetic incoherence** | Specific judging criteria penalize excessive or incoherent stylistic choices |
+
+**Not controlled for:** Judge self-bias, positivity/negativity bias, NSFW content aversion, stylistic preferences, and "slop" bias (favoring overused tropes).
+
+### Limitations
+
+- **Subjectivity** — Creative quality is inherently subjective; the judge's assessment may differ from human preferences
+- **Judge limitations** — Even strong judge models miss nuances that humans perceive
+- **Not a roleplay eval** — The benchmark doesn't assess conversational RP skills
+- **English only** — Currently evaluates English language writing only
+- **API costs** — Running a full benchmark involves API costs (varies by model; often under $1 with OpenRouter free-tier models)
+
+**Always view benchmark scores as a guide, not absolute truth. Read the sample outputs!**
+
+---
+
+## Citation
+
+This extension is built on the EQ-Bench Creative Writing Benchmark. If you use it in published work, please cite:
+
+```bibtex
+@misc{creative-writing-bench-v3,
+  author = {Samuel J Paech},
+  title = {EQ-Bench Creative Writing Benchmark v3},
+  year = {2025},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/EQ-bench/creative-writing-bench}}
+}
+```
 
 ---
 

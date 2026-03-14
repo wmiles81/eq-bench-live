@@ -5,7 +5,7 @@ import { openDashboard } from './dashboard/dashboardProvider';
 import { runComparison, ComparisonConfig } from './pairwise/comparisonRunner';
 import { showComparisonView } from './pairwise/comparisonView';
 import { loadPrompts } from './data/prompts';
-import { registerMetricsCommands } from './metrics/metricsView';
+import { registerMetricsCommands } from './metrics/metricsView_v2';
 import { registerCoachCommands } from './coach/coachPanel';
 import { AssistantPanelProvider } from './assistant/assistantPanel';
 import { showLadderView } from './elo/ladderView';
