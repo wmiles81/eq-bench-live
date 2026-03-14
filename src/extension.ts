@@ -8,6 +8,8 @@ import { loadPrompts } from './data/prompts';
 import { registerMetricsCommands } from './metrics/metricsView';
 import { registerCoachCommands } from './coach/coachPanel';
 import { AssistantPanelProvider } from './assistant/assistantPanel';
+import { showLadderView } from './elo/ladderView';
+import { recordMatch } from './elo/ladder';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
@@ -72,8 +74,23 @@ export function activate(context: vscode.ExtensionContext): void {
         async () => {
           const result = await runComparison(config);
           showComparisonView(result);
+
+          // Auto-record to ELO ladder
+          if (result.overallWinner !== 'tie') {
+            const winner = result.overallWinner === 'A' ? result.modelA : result.modelB;
+            const loser = result.overallWinner === 'A' ? result.modelB : result.modelA;
+            const avgDisparity = result.criteria.reduce((s, c) => s + c.disparity, 0) / Math.max(result.criteria.length, 1);
+            await recordMatch(winner, loser, Math.round(avgDisparity));
+          }
         }
       );
+    })
+  );
+
+  // Show ELO Ladder
+  context.subscriptions.push(
+    vscode.commands.registerCommand('eq-bench-live.showLadder', () => {
+      showLadderView();
     })
   );
 }
