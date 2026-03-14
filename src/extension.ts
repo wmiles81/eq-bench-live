@@ -6,12 +6,29 @@ import { runComparison, ComparisonConfig } from './pairwise/comparisonRunner';
 import { showComparisonView } from './pairwise/comparisonView';
 import { loadPrompts } from './data/prompts';
 import { registerMetricsCommands } from './metrics/metricsView';
+import { registerCoachCommands } from './coach/coachPanel';
+import { AssistantPanelProvider } from './assistant/assistantPanel';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
   registerAiPanel(context);
   registerBenchmarkCommands(context);
   registerMetricsCommands(context);
+  registerCoachCommands(context);
+
+  // AI Assistant panel
+  const assistantProvider = new AssistantPanelProvider(
+    context.extensionUri,
+    context.secrets,
+    context.globalState
+  );
+  context.subscriptions.push(
+    vscode.window.registerWebviewViewProvider(
+      AssistantPanelProvider.viewType,
+      assistantProvider,
+      { webviewOptions: { retainContextWhenHidden: true } }
+    )
+  );
 
   // Dashboard command
   context.subscriptions.push(
@@ -34,7 +51,6 @@ export function activate(context: vscode.ExtensionContext): void {
       const modelB = await vscode.window.showInputBox({ prompt: 'Model B (e.g. google/gemini-2.5-flash)' });
       if (!modelB) { return; }
 
-      // Pick a prompt
       const prompts = loadPrompts();
       const items = Object.entries(prompts).map(([id, p]) => ({
         label: p.title, description: `#${id} — ${p.category}`, id

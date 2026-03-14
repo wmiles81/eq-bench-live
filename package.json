@@ -28,6 +28,11 @@
           "type": "webview",
           "id": "eq-bench-live.aiModels",
           "name": "AI Models"
+        },
+        {
+          "type": "webview",
+          "id": "eq-bench-live.assistant",
+          "name": "AI Assistant"
         }
       ]
     },
@@ -82,6 +87,17 @@
       {
         "command": "eq-bench-live.analyzeSelection",
         "title": "Analyze Selection Metrics",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.analyzeWriting",
+        "title": "Analyze Writing (Coach)",
+        "icon": "$(edit)",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.showDraftHistory",
+        "title": "Show Draft History",
         "category": "Eq Bench Live"
       }
     ],
