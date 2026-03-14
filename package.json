@@ -1,0 +1,79 @@
+{
+  "name": "eq-bench-live",
+  "displayName": "Eq Bench Live",
+  "description": "Fiction manuscript analysis powered by EQ-Bench creative writing evaluation.",
+  "version": "0.1.0",
+  "publisher": "eq-bench",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "eq-bench-live",
+          "title": "Eq Bench Live",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "eq-bench-live": [
+        {
+          "type": "webview",
+          "id": "eq-bench-live.aiModels",
+          "name": "AI Models"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "eq-bench-live.setApiKey",
+        "title": "Set API Key",
+        "icon": "$(key)",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.clearApiKey",
+        "title": "Clear API Key",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.refreshModels",
+        "title": "Refresh Models",
+        "icon": "$(refresh)",
+        "category": "Eq Bench Live"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "eq-bench-live.refreshModels",
+          "when": "view == eq-bench-live.aiModels",
+          "group": "navigation@1"
+        },
+        {
+          "command": "eq-bench-live.setApiKey",
+          "when": "view == eq-bench-live.aiModels",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.110.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
