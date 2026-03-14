@@ -84,10 +84,19 @@ export async function runBenchmark(config: RunConfig): Promise<StoredRun | undef
         // Run batch concurrently
         const batchPromises = batch.map(async (task) => {
           try {
+            // Show which tasks are running in parallel
+            progress.report({
+              message: `[${completed}/${totalTasks}] ⚡${concurrency}x parallel — generating "${task.prompt.title}"…`,
+            });
+
             // Phase 1: Generate
             const modelOutput = await generateWithRetry(config, task.fullPrompt, token);
 
             if (token.isCancellationRequested) { return; }
+
+            progress.report({
+              message: `[${completed}/${totalTasks}] ⚡${concurrency}x parallel — judging "${task.prompt.title}"…`,
+            });
 
             // Phase 2: Judge
             const judgingResult = await judgeWithRubric(
@@ -105,8 +114,16 @@ export async function runBenchmark(config: RunConfig): Promise<StoredRun | undef
               task.promptId, task.iter, task.seedIndex, modelOutput, judgingResult
             );
 
+            // Update progress as each individual task finishes
+            completed++;
+            progress.report({
+              message: `[${completed}/${totalTasks}] ⚡${concurrency}x parallel — done "${task.prompt.title}"`,
+              increment: (1 / totalTasks) * 100,
+            });
+
             return { taskResult, task };
           } catch (err: any) {
+            completed++;
             vscode.window.showWarningMessage(
               `Failed on "${task.prompt.title}" iter ${task.iter + 1}: ${err?.message || err}`
             );
@@ -122,16 +139,7 @@ export async function runBenchmark(config: RunConfig): Promise<StoredRun | undef
             results.push(result.taskResult);
             storedTasks.push(taskResultToStored(result.taskResult));
           }
-          completed++;
         }
-
-        // Update progress
-        const pct = (completed / totalTasks) * 100;
-        const current = batch[batch.length - 1];
-        progress.report({
-          message: `[${completed}/${totalTasks}] "${current.prompt.title}" (${concurrency}x)`,
-          increment: (batchSize / totalTasks) * 100,
-        });
       }
 
       if (token.isCancellationRequested) { return undefined; }
