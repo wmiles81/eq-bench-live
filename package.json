@@ -48,6 +48,18 @@
         "title": "Refresh Models",
         "icon": "$(refresh)",
         "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.runBenchmark",
+        "title": "Run Full Benchmark",
+        "icon": "$(play)",
+        "category": "Eq Bench Live"
+      },
+      {
+        "command": "eq-bench-live.runSinglePrompt",
+        "title": "Run Single Prompt",
+        "icon": "$(debug-start)",
+        "category": "Eq Bench Live"
       }
     ],
     "menus": {
@@ -63,6 +75,26 @@
           "group": "navigation@2"
         }
       ]
+    },
+    "configuration": {
+      "title": "Eq Bench Live",
+      "properties": {
+        "eq-bench-live.iterations": {
+          "type": "number",
+          "default": 3,
+          "description": "Number of iterations per prompt (more = higher confidence)."
+        },
+        "eq-bench-live.judgeModel": {
+          "type": "string",
+          "default": "anthropic/claude-sonnet-4",
+          "description": "Model to use as the judge for rubric scoring."
+        },
+        "eq-bench-live.apiUrl": {
+          "type": "string",
+          "default": "https://openrouter.ai/api/v1/chat/completions",
+          "description": "API endpoint URL (OpenAI-compatible)."
+        }
+      }
     }
   },
   "scripts": {
