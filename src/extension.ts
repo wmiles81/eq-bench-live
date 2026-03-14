@@ -12,7 +12,7 @@ import { showLadderView } from './elo/ladderView';
 import { recordMatch } from './elo/ladder';
 import { runEloPipeline } from './elo/eloRunner';
 import { registerExportCommands } from './benchmark/exportResults';
-import { registerImportCommand } from './benchmark/importLeaderboard';
+import { registerImportCommand } from './benchmark/importLeaderboard_v2';
 
 export function activate(context: vscode.ExtensionContext): void {
   console.log('Eq Bench Live is now active');
